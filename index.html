@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Baixe Music Studio</title><style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow:hidden;
+}
+
+.header{
+width:100%;
+padding:22px;
+text-align:center;
+font-size:30px;
+font-weight:bold;
+background:linear-gradient(90deg,#00bfff,#7b2cff);
+box-shadow:0 0 20px rgba(0,191,255,.5);
+}
+
+.container{
+height:calc(100vh - 90px);
+overflow:auto;
+padding:20px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:16px;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.1);
+border-radius:22px;
+padding:20px;
+backdrop-filter:blur(10px);
+transition:.3s;
+box-shadow:0 0 20px rgba(0,0,0,.35);
+}
+
+.card:hover{
+transform:scale(1.03);
+box-shadow:0 0 20px rgba(0,191,255,.5);
+}
+
+.card h2{
+font-size:22px;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:14px;
+opacity:.8;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:16px;
+background:linear-gradient(90deg,#00bfff,#7b2cff);
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.status{
+position:fixed;
+bottom:12px;
+left:50%;
+transform:translateX(-50%);
+background:#10131f;
+padding:12px 24px;
+border-radius:30px;
+font-size:14px;
+box-shadow:0 0 12px rgba(0,191,255,.4);
+}
+
+.music-player{
+margin-top:10px;
+width:100%;
+border-radius:14px;
+overflow:hidden;
+}
+
+input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+margin-top:12px;
+background:#0e1324;
+color:white;
+}
+</style></head><body><div class="header">
+Baixe Music Studio
+</div><div class="container"><div class="card">
+<h2>Câmera</h2>
+<p>Abrir câmera real do Android</p>
+<button onclick="sendCommand('camera')">Abrir Câmera</button>
+</div><div class="card">
+<h2>Galeria</h2>
+<p>Abrir galeria de imagens</p>
+<button onclick="sendCommand('gallery')">Abrir Galeria</button>
+</div><div class="card">
+<h2>Música</h2>
+<p>Player de música integrado</p>
+<button onclick="playDemoMusic()">Tocar Música</button>
+<audio class="music-player" id="audioPlayer" controls>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+</div><div class="card">
+<h2>Vídeo</h2>
+<p>Executar vídeos online</p>
+<button onclick="playVideo()">Abrir Vídeo</button>
+</div><div class="card">
+<h2>Download</h2>
+<p>Baixar arquivos</p>
+<button onclick="sendCommand('download')">Baixar</button>
+</div><div class="card">
+<h2>Navegador</h2>
+<p>Abrir internet</p>
+<button onclick="sendCommand('browser')">Abrir Navegador</button>
+</div><div class="card">
+<h2>Apps</h2>
+<p>Abrir aplicativos Android</p>
+<button onclick="sendCommand('openapp')">Abrir App</button>
+</div><div class="card">
+<h2>Vibração</h2>
+<p>Ativar vibração do aparelho</p>
+<button onclick="sendCommand('vibrate')">Vibrar</button>
+</div><div class="card">
+<h2>Compartilhar</h2>
+<p>Compartilhar conteúdo</p>
+<button onclick="sendCommand('share')">Compartilhar</button>
+</div><div class="card">
+<h2>Notificação</h2>
+<p>Enviar notificação Android</p>
+<button onclick="sendCommand('notification')">Enviar</button>
+</div><div class="card">
+<h2>Firebase</h2>
+<p>Conectar banco online</p>
+<button onclick="sendCommand('firebase')">Conectar</button>
+</div><div class="card">
+<h2>Teste Integração</h2>
+<p>Testar comunicação Kodular</p>
+<button onclick="sendCommand('teste')">Testar</button>
+</div><div class="card" style="grid-column:span 2;">
+<h2>Pesquisa Online</h2>
+<p>Pesquisar músicas e conteúdos</p>
+<input type="text" id="searchInput" placeholder="Pesquisar...">
+<button onclick="searchWeb()">Pesquisar</button>
+</div></div><div class="status" id="status">
+Sistema iniciado
+</div><script>
+
+function updateStatus(text){
+ document.getElementById('status').innerText = text;
+}
+
+function sendCommand(command){
+
+ updateStatus('Executando: ' + command);
+ console.log('Comando enviado:', command);
+
+ if(window.AppInventor){
+   window.AppInventor.setWebViewString(command);
+ }else{
+   console.log('Abra dentro do Kodular para comandos Android');
+ }
+}
+
+function playDemoMusic(){
+ document.getElementById('audioPlayer').play();
+ updateStatus('Música iniciada');
+ sendCommand('music');
+}
+
+function playVideo(){
+ updateStatus('Abrindo vídeo');
+ window.open('https://www.youtube.com','_blank');
+ sendCommand('video');
+}
+
+function searchWeb(){
+ let value = document.getElementById('searchInput').value;
+
+ if(value.trim() !== ''){
+   window.open('https://www.google.com/search?q=' + encodeURIComponent(value),'_blank');
+   updateStatus('Pesquisando: ' + value);
+ }
+}
+
+window.onload = function(){
+ updateStatus('Baixe Music Studio conectado');
+}
+
+</script></body>
+</html>
